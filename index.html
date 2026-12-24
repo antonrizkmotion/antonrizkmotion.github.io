@@ -28,7 +28,9 @@ nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);width
 [dir=rtl] nav{padding:8px 22px 8px 8px}
 nav b{white-space:nowrap;font-size:18px;font-weight:600;margin-inline-end:auto;letter-spacing:-.02em}nav a{text-decoration:none}nav a:not(.btn){padding:10px 0}nav a:not(.btn):hover{color:var(--deep)}
 nav button{min-height:44px;padding:0 10px;background:none;border:0}nav .btn{min-height:44px;padding:0 20px}
-@media(max-width:680px){nav a:not(.btn){display:none}nav{column-gap:10px;padding-inline-start:18px!important}nav b{font-size:17px}}
+.wa{display:none}
+@media(max-width:680px){nav{position:absolute;top:10px;padding:4px 8px!important;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}nav a{display:none!important}nav button{padding:0 14px;border-radius:99px;background:#ffffff1f}
+.wa{position:fixed;z-index:50;inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;min-height:50px;padding:0 20px 0 16px;border-radius:99px;background:#15181cf2;color:#fff;font-size:15px;font-weight:500;text-decoration:none;box-shadow:0 0 0 1px #ffffff40 inset,0 14px 30px -10px #000a;transition:transform .5s var(--e),opacity .3s,visibility .3s}.wa.no{transform:translateY(90px);opacity:0;visibility:hidden}}
 header{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#0d1318;color:#f3f7f9}
 #scene{position:absolute;inset:0;cursor:pointer;touch-action:pan-y}#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
 #big{position:absolute;inset:0 0 22%;display:grid;place-items:center;font-size:22vw;font-weight:800;line-height:1}.on #big{visibility:hidden}
@@ -39,6 +41,7 @@ h1{font-size:clamp(30px,3.9vw,54px)}.lead p{font-size:clamp(15px,1.3vw,18px);max
 .cta{display:flex;flex-wrap:wrap;gap:10px}header .lead .btn{background:#fff;color:var(--ink)}header .lead .btn.lt{background:#ffffff1f;color:#fff;box-shadow:0 0 0 1px #ffffff40 inset;backdrop-filter:blur(10px)}#next{width:52px;padding:0;justify-content:center}#next svg{transition:transform .8s var(--e)}#next:hover svg{transform:rotate(180deg)}
 </style>
 <nav><b><span lang="ar">أنطون رزق</span><span lang="en">Anton Rizk</span></b><a href="#work"><span lang="ar">الأعمال</span><span lang="en">Work</span></a><a href="#how"><span lang="ar">الخدمات</span><span lang="en">Services</span></a><a href="#contact"><span lang="ar">تواصل</span><span lang="en">Contact</span></a><button id="lang" type="button"><span lang="ar">English</span><span lang="en">عربي</span></button><a class="btn" target="_blank" rel="noopener" href="https://wa.me/201275088782"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a></nav>
+<a class="wa no" id="wa" target="_blank" rel="noopener" href="https://wa.me/201275088782"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.400-4.200A8 8 0 1 1 8.300 18.700z"/></svg><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a>
 <header>
 <div id="scene" role="img" aria-label="Animated glass tiles moving around the name Anton in 3D letters"><div id="big"><span lang="ar">أنطون</span><span lang="en">Anton</span></div></div>
 <div class="lead"><div class="in"><div><h1><span lang="ar">فيديوهات شرح وموشن لشركات البرمجيات</span><span lang="en">Explainer and motion videos for software companies</span></h1>
@@ -282,6 +285,8 @@ const loop=n=>{if(near&&!drag&&rh.classList.contains('live')){bar.value=rv.curre
  requestAnimationFrame(loop)};requestAnimationFrame(loop);
 const shut=()=>$('box').close();$('bx').onclick=shut;$('box').onclick=e=>{if(e.target===$('box'))shut()};$('box').addEventListener('close',()=>{bi.querySelector('video')?.pause();bi.replaceChildren();hot=[];near2();for(const o of vs)if(o.open)play(o.v);if(near&&!held)play(rv)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(near&&!held)play(rv);hot=[];near2()}})}
+/* phone WhatsApp button: hidden on the opening screen and beside the contact buttons */
+{const seen=new Set(),w=$('wa'),o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));w.classList.toggle('no',seen.size>0)},{threshold:.12});o.observe(document.querySelector('header'));o.observe($('contact'))}
 /* a field of bars that turns to follow the pointer */
 {const cv=$('field'),g=cv.getContext('2d'),sec=$('contact'),mq=$('mq');let w,h,bars=[],mx=0,my=0,tx=0,ty=0,live=false,see=false;
 const fit=()=>{const D=Math.min(2,devicePixelRatio||1);w=sec.clientWidth;h=sec.clientHeight;cv.width=w*D;cv.height=h*D;g.setTransform(D,0,0,D,0,0);const s=w<700?38:48;bars=[];for(let y=s/2;y<h;y+=s)for(let x=(w%s)/2;x<w;x+=s)bars.push([x,y,0]);paint(0)};
