@@ -439,4 +439,15 @@ const loop=n=>{if(!run)return;frame(Math.min((n-t1)/1000,11.5));requestAnimation
 window.__logo=on=>{run=0;if(!on)return;requestAnimationFrame(n=>{if(!fitL())return;if(still||window.__hold){frame(8.4);return}t1=n;run=1;loop(n)})};window.__logoAt=u=>{fitL();frame(u)};
 cv.parentElement.classList.add('gl3');if(document.querySelector('#sv li:nth-child(4)').classList.contains('on'))window.__logo(true)}
 }catch(e){console.warn(e)}
-})()}catch(e){console.warn(e);document.querySelector('header').classList.remove('on')}}</script></body></html>
+})()}catch(e){console.warn(e);document.querySelector('header').classList.remove('on')}}</script><script>
+/* visitor counter (GoatCounter, no cookies). ?ref=name in the address shows up as the referrer.
+   Open the site once with #toggle-goatcounter to stop counting your own browser. */
+window.goatcounter={path:'/',referrer:()=>new URLSearchParams(location.search).get('ref')||document.referrer};
+{const seen=new Set(),ev=(n,t)=>{if(seen.has(n))return;seen.add(n);try{window.goatcounter.count?.({path:n,title:t,event:true,referrer:window.goatcounter.referrer()})}catch{}};
+document.addEventListener('click',e=>{const a=e.target.closest?.('a,button');if(!a)return;const h=a.href||'';
+ if(h.includes('wa.me'))ev('click-whatsapp','WhatsApp button');else if(h.startsWith('mailto:'))ev('click-email','Email button');else if(h.includes('linkedin.com'))ev('click-linkedin','LinkedIn link');else if(h.includes('upwork.com'))ev('click-upwork','Upwork link');
+ else if(a.classList.contains('hit')){const v=a.parentElement.querySelector('.vid')?.dataset.v;if(v)ev('watch-'+v,'Opened video: '+v)}else if(a.id==='rm')ev('showreel-sound','Showreel with sound')},true);
+const o=new IntersectionObserver(e=>{if(e[0].isIntersecting){ev('reached-contact','Scrolled to contact');o.disconnect()}},{threshold:.3});o.observe(document.getElementById('contact'))}
+</script>
+<script data-goatcounter="https://antonrizkmotion.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
